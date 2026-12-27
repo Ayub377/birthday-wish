@@ -298,44 +298,6 @@ body {
   opacity: 0;
 }
 
-.wait-sound-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  margin-block-end: 0.9rem;
-  min-block-size: 2.75rem;
-  padding: 0.48rem 1.25rem;
-  border: 1px solid var(--gold-300);
-  border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, rgb(217 174 95 / 0.25) 0%, rgb(143 29 56 / 0.35) 100%);
-  color: var(--gold-200);
-  font-family: var(--font-bn);
-  font-size: 0.88rem;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 6px 18px rgb(217 174 95 / 0.2);
-  transition: opacity 0.4s ease, transform 0.25s ease, max-height 0.4s ease, margin 0.4s ease;
-}
-
-.wait-sound-btn:hover,
-.wait-sound-btn:focus-visible {
-  transform: translateY(-1px);
-  outline: 2px solid var(--gold-200);
-  outline-offset: 2px;
-}
-
-.wait-sound-btn.is-started {
-  opacity: 0;
-  pointer-events: none;
-  max-block-size: 0;
-  min-block-size: 0;
-  padding-block: 0;
-  margin-block-end: 0;
-  border-width: 0;
-  overflow: hidden;
-}
-
 .locked-note {
   display: inline-flex;
   align-items: center;
