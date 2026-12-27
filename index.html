@@ -19,7 +19,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <!-- Waiting / Suspense Countdown Screen (auto-unlocks on 28 December 00:00) -->
@@ -327,7 +327,7 @@
               </div>
 
               <button type="button" id="viewCardBtn" class="secondary-btn">
-                স্মৃতি কার্ড দেখুন
+                আমার ৫টি প্রতিজ্ঞা দেখো 💌
               </button>
             </div>
           </div>
@@ -349,20 +349,62 @@
     </div>
   </main>
 
-  <!-- Native Dialog for Keepsake Image (loaded lazily so mobile data stays fast) -->
+  <!-- Native Dialog: Handcrafted Islamic Promise & Keepsake Card -->
   <dialog id="cardDialog" class="card-dialog" aria-labelledby="dialogTitle">
     <div class="dialog-header">
-      <h3 id="dialogTitle">জন্মদিনের দোয়া কার্ড</h3>
+      <h3 id="dialogTitle">তোমার জন্য আমার ৫টি প্রতিজ্ঞা 💌</h3>
       <button type="button" id="closeDialogBtn" class="dialog-close" aria-label="বন্ধ করুন">✕</button>
     </div>
-    <div class="dialog-body">
-      <img
-        id="keepsakeImg"
-        src=""
-        data-src="A Romantic Islamic Birthday Dua Card.png"
-        alt="রোমান্টিক ইসলামিক জন্মদিনের দোয়া কার্ড"
-        loading="lazy"
-      />
+    <div class="dialog-body promise-dialog-body">
+      <div class="keepsake-certificate">
+        <p class="keepsake-bismillah" lang="ar" dir="rtl">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+        <p class="keepsake-date-tag">২৮ ডিসেম্বর — চিরন্তন ভালোবাসার স্মৃতি</p>
+
+        <ul class="promise-list">
+          <li class="promise-item">
+            <span class="promise-icon" aria-hidden="true">🤲</span>
+            <div>
+              <strong>একসঙ্গে জান্নাতের পথে চলা</strong>
+              <p>নামাজ, দোয়া ও নেক আমলে সারাজীবন তোমার হাত ধরে পাশে থাকব।</p>
+            </div>
+          </li>
+          <li class="promise-item">
+            <span class="promise-icon" aria-hidden="true">🤍</span>
+            <div>
+              <strong>তোমার প্রশান্তি ও আশ্রয় হওয়া</strong>
+              <p>জীবনের প্রতিটি সুখ-দুঃখে তোমার নির্ভরতার জায়গা ও ঢাল হয়ে থাকব।</p>
+            </div>
+          </li>
+          <li class="promise-item">
+            <span class="promise-icon" aria-hidden="true">🌹</span>
+            <div>
+              <strong>সুন্নাহ মেনে সম্মান ও ভালোবাসা</strong>
+              <p>রাসুলুল্লাহ ﷺ-এর আদর্শ মেনে সবসময় তোমার প্রতি উত্তম আচরণ করব।</p>
+            </div>
+          </li>
+          <li class="promise-item">
+            <span class="promise-icon" aria-hidden="true">🌙</span>
+            <div>
+              <strong>তোমার প্রতিটি হাসিতে পাশে থাকা</strong>
+              <p>তোমার ছোট-বড় প্রতিটি স্বপ্ন ও কল্যাণে সবসময় উৎসাহ দিয়ে যাব।</p>
+            </div>
+          </li>
+          <li class="promise-item">
+            <span class="promise-icon" aria-hidden="true">💛</span>
+            <div>
+              <strong>প্রতিদিন তোমার জন্য দোয়া করা</strong>
+              <p>মহান আল্লাহ যেন তোমাকে সুস্বাস্থ্য, ঈমান ও চিরন্তন প্রশান্তি দান করেন।</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="keepsake-seal-area">
+          <button type="button" id="saveHeartBtn" class="save-heart-btn">
+            <span>হৃদয়ে সংরক্ষণ করো ❤️</span>
+          </button>
+          <p id="saveHeartMsg" class="save-heart-msg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
     </div>
   </dialog>
 
@@ -373,6 +415,6 @@
   <!-- Background Audio Element (optional custom nasheed.mp3) -->
   <audio id="bgAudio" loop preload="auto"></audio>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

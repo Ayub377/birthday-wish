@@ -101,20 +101,19 @@ function initAmeenButton() {
   });
 }
 
-// Native dialog for keepsake image (lazy loaded only when opened)
+// Native dialog for handcrafted 5 Promises & Keepsake Card
 function initCardDialog() {
   const dialog = document.getElementById('cardDialog');
   const openBtn = document.getElementById('viewCardBtn');
   const closeBtn = document.getElementById('closeDialogBtn');
-  const img = document.getElementById('keepsakeImg');
+  const saveHeartBtn = document.getElementById('saveHeartBtn');
+  const saveHeartMsg = document.getElementById('saveHeartMsg');
 
   if (!dialog || !openBtn || !closeBtn) return;
 
   openBtn.addEventListener('click', () => {
-    if (img && !img.getAttribute('src')) {
-      img.setAttribute('src', img.dataset.src || '');
-    }
     dialog.showModal();
+    spawnSparkles(10);
   });
 
   closeBtn.addEventListener('click', () => dialog.close());
@@ -125,6 +124,13 @@ function initCardDialog() {
       dialog.close();
     }
   });
+
+  if (saveHeartBtn && saveHeartMsg) {
+    saveHeartBtn.addEventListener('click', () => {
+      saveHeartMsg.textContent = '✨ ভালোবাসা ও দোয়ায় চিরদিনের জন্য সংরক্ষিত হলো 🌹';
+      spawnSparkles(22);
+    });
+  }
 }
 
 // Part-by-Part Animated Story Controller (Click + Swipe + Dots)
