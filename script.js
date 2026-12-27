@@ -9,10 +9,10 @@ const CONFIG = {
   // Exact unlock date/time (Bangladesh Standard Time +06:00).
   // Tip: Add ?preview=open to the URL to bypass the waiting screen while testing.
   unlockDate: '2026-12-28T00:00:00+06:00',
-  // Optional: Drop any halal nasheed MP3 in this folder and set its filename here.
-  // If the file is not present, a gentle built-in Islamic ambient melody plays automatically.
-  audioSrc: 'nasheed.mp3',
-  audioVolume: 0.45,
+  // Optional: Drop any halal nasheed MP3 in this folder and set audioSrc: 'nasheed.mp3'.
+  // Leave empty ('') to play the built-in romantic Happy Birthday music-box immediately with zero delay.
+  audioSrc: '',
+  audioVolume: 0.75,
 };
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -485,34 +485,37 @@ function createAudioController() {
 
   function startSynth() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
+    if (!AudioCtx) return false;
 
     if (!audioCtx) {
       audioCtx = new AudioCtx();
       masterGain = audioCtx.createGain();
-      masterGain.gain.value = CONFIG.audioVolume * 0.9;
+      masterGain.gain.value = CONFIG.audioVolume;
       masterGain.connect(audioCtx.destination);
 
       dryGain = audioCtx.createGain();
-      dryGain.gain.value = 0.72;
+      dryGain.gain.value = 0.78;
       dryGain.connect(masterGain);
 
       const convolver = audioCtx.createConvolver();
-      convolver.buffer = createReverbImpulse(audioCtx, 2.2, 2.5);
+      convolver.buffer = createReverbImpulse(audioCtx, 2.0, 2.6);
       wetGain = audioCtx.createGain();
-      wetGain.gain.value = 0.42;
+      wetGain.gain.value = 0.38;
       wetGain.connect(convolver);
       convolver.connect(masterGain);
     }
 
     if (audioCtx.state === 'suspended') {
-      audioCtx.resume();
+      audioCtx.resume().catch(() => {});
     }
 
     mode = 'synth';
-    isPlaying = true;
-    clearSynthSchedule();
-    schedulePhrase();
+    if (!isPlaying) {
+      isPlaying = true;
+      clearSynthSchedule();
+      schedulePhrase();
+    }
+    return audioCtx.state === 'running';
   }
 
   function stopSynth() {
@@ -522,24 +525,26 @@ function createAudioController() {
     }
   }
 
-  async function play() {
-    if (isPlaying) return;
-
+  function play() {
+    // If a custom MP3 is configured, start it synchronously inside the user gesture
     if (mode !== 'synth' && audioEl && CONFIG.audioSrc) {
-      try {
-        if (!audioEl.getAttribute('src')) {
-          audioEl.setAttribute('src', CONFIG.audioSrc);
-        }
-        audioEl.volume = CONFIG.audioVolume;
-        await audioEl.play();
-        mode = 'file';
-        isPlaying = true;
-        return;
-      } catch {
-        // MP3 file not found or unsupported — fall back seamlessly to built-in birthday music-box
+      if (!audioEl.getAttribute('src')) {
+        audioEl.setAttribute('src', CONFIG.audioSrc);
       }
+      audioEl.volume = CONFIG.audioVolume;
+      const p = audioEl.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          mode = 'file';
+          isPlaying = true;
+        }).catch(() => {
+          startSynth();
+        });
+      }
+      return;
     }
 
+    // Start built-in Happy Birthday music-box synchronously inside the user gesture
     startSynth();
   }
 
@@ -553,12 +558,20 @@ function createAudioController() {
     }
   }
 
-  // Unlock audio immediately on the very first touch or click anywhere on the page
+  // Unlock audio synchronously on the first user interaction (mobile Safari & Chrome safe)
   const unlock = () => {
     play();
+    if ((mode === 'synth' && audioCtx && audioCtx.state === 'running') || mode === 'file') {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('touchstart', unlock);
+      window.removeEventListener('click', unlock);
+      window.removeEventListener('keydown', unlock);
+    }
   };
-  window.addEventListener('pointerdown', unlock, { once: true });
-  window.addEventListener('keydown', unlock, { once: true });
+  window.addEventListener('pointerdown', unlock, { passive: true });
+  window.addEventListener('touchstart', unlock, { passive: true });
+  window.addEventListener('click', unlock);
+  window.addEventListener('keydown', unlock);
 
   // Pause when phone screen locks / tab is backgrounded, resume when returning
   document.addEventListener('visibilitychange', () => {

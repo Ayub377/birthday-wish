@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'birthday-wish-v2';
+const CACHE_VERSION = 'birthday-wish-v3';
 const FONT_CACHE = 'birthday-wish-fonts-v1';
 
 const CORE_ASSETS = [
