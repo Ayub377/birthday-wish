@@ -19,7 +19,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <!-- Waiting / Suspense Countdown Screen (auto-unlocks on 28 December 00:00) -->
@@ -162,7 +162,7 @@
     <div class="story-card">
       <!-- Top Progress Header -->
       <div class="story-topbar">
-        <span class="step-counter" id="stepCounter">১ / ৭</span>
+        <span class="step-counter" id="stepCounter">১ / ৮</span>
         <div class="step-dots" id="stepDots" role="tablist" aria-label="চিঠির অংশসমূহ"></div>
       </div>
 
@@ -263,8 +263,86 @@
           </div>
         </section>
 
-        <!-- Part 5: Personal Birthday Dua -->
-        <section class="story-slide" data-step="4" aria-labelledby="dua-title" hidden>
+        <!-- Part 5: Interactive 3 Glowing Lantern Wishes -->
+        <section class="story-slide" data-step="4" aria-labelledby="lantern-wishes-title" hidden>
+          <div class="slide-inner lantern-wishes-slide">
+            <div class="badge-pill badge-emerald stagger-1" id="lantern-wishes-title">৩টি গোপন দোয়া 🏮</div>
+            <p class="lantern-prompt stagger-2">
+              প্রতিটি সোনালী লণ্ঠনে ট্যাপ করো — তোমার জন্য আমার হৃদয়ের গোপন কৃতজ্ঞতা জানো ✨
+            </p>
+
+            <div class="lantern-grid stagger-3" role="group" aria-label="৩টি গোপন দোয়ার লণ্ঠন">
+              <button
+                type="button"
+                class="lantern-wish-btn"
+                data-lantern="0"
+                aria-pressed="false"
+              >
+                <span class="mini-lantern-wrap" aria-hidden="true">
+                  <svg class="mini-lantern-svg" viewBox="0 0 64 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="32" y1="0" x2="32" y2="18" stroke="#e4bc73" stroke-width="2" />
+                    <path d="M23 18H41L45 27H19L23 18Z" fill="#d4a353" />
+                    <path class="lantern-glass" d="M17 27C17 27 13 47 17 67H47C51 47 47 27 47 27H17Z" fill="#2c4a42" stroke="#ecd095" stroke-width="1.8" />
+                    <path d="M26 27V67M38 27V67" stroke="#b98332" stroke-width="1.2" opacity="0.7" />
+                    <path d="M21 67H43L37 78H27L21 67Z" fill="#d4a353" />
+                    <circle cx="32" cy="84" r="3.5" fill="#f3d598" />
+                  </svg>
+                </span>
+                <span class="lantern-btn-title">তোমার হাসি</span>
+              </button>
+
+              <button
+                type="button"
+                class="lantern-wish-btn"
+                data-lantern="1"
+                aria-pressed="false"
+              >
+                <span class="mini-lantern-wrap" aria-hidden="true">
+                  <svg class="mini-lantern-svg" viewBox="0 0 64 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="32" y1="0" x2="32" y2="18" stroke="#e4bc73" stroke-width="2" />
+                    <path d="M23 18H41L45 27H19L23 18Z" fill="#d4a353" />
+                    <path class="lantern-glass" d="M17 27C17 27 13 47 17 67H47C51 47 47 27 47 27H17Z" fill="#2c4a42" stroke="#ecd095" stroke-width="1.8" />
+                    <path d="M26 27V67M38 27V67" stroke="#b98332" stroke-width="1.2" opacity="0.7" />
+                    <path d="M21 67H43L37 78H27L21 67Z" fill="#d4a353" />
+                    <circle cx="32" cy="84" r="3.5" fill="#f3d598" />
+                  </svg>
+                </span>
+                <span class="lantern-btn-title">তোমার ধৈর্য</span>
+              </button>
+
+              <button
+                type="button"
+                class="lantern-wish-btn"
+                data-lantern="2"
+                aria-pressed="false"
+              >
+                <span class="mini-lantern-wrap" aria-hidden="true">
+                  <svg class="mini-lantern-svg" viewBox="0 0 64 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="32" y1="0" x2="32" y2="18" stroke="#e4bc73" stroke-width="2" />
+                    <path d="M23 18H41L45 27H19L23 18Z" fill="#d4a353" />
+                    <path class="lantern-glass" d="M17 27C17 27 13 47 17 67H47C51 47 47 27 47 27H17Z" fill="#2c4a42" stroke="#ecd095" stroke-width="1.8" />
+                    <path d="M26 27V67M38 27V67" stroke="#b98332" stroke-width="1.2" opacity="0.7" />
+                    <path d="M21 67H43L37 78H27L21 67Z" fill="#d4a353" />
+                    <circle cx="32" cy="84" r="3.5" fill="#f3d598" />
+                  </svg>
+                </span>
+                <span class="lantern-btn-title">তোমার দ্বীনদারি</span>
+              </button>
+            </div>
+
+            <div class="lantern-reveal-box stagger-4" id="lanternRevealBox" role="status" aria-live="polite">
+              <p class="lantern-reveal-heading" id="lanternRevealHeading">একটি লণ্ঠনে ট্যাপ করো 🏮</p>
+              <p class="lantern-reveal-text" id="lanternRevealText">
+                প্রতিটি লণ্ঠনের ভেতর তোমার জন্য লুকিয়ে আছে আমার হৃদয়ের বিশেষ কৃতজ্ঞতা ও দোয়া।
+              </p>
+            </div>
+
+            <p class="lantern-all-done" id="lanternAllDone" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <!-- Part 6: Personal Birthday Dua -->
+        <section class="story-slide" data-step="5" aria-labelledby="dua-title" hidden>
           <div class="slide-inner dua-block">
             <div class="badge-pill badge-rose stagger-1" id="dua-title">আমার প্রিয়তমা, তোমার জন্য আমার দোয়া</div>
             <div class="dua-card stagger-2">
@@ -283,8 +361,8 @@
           </div>
         </section>
 
-        <!-- Part 6: Dedicated Interactive Ameen Card -->
-        <section class="story-slide" data-step="5" aria-labelledby="ameen-card-title" hidden>
+        <!-- Part 7: Dedicated Interactive Ameen Card -->
+        <section class="story-slide" data-step="6" aria-labelledby="ameen-card-title" hidden>
           <div class="slide-inner ameen-card-slide">
             <div class="badge-pill badge-emerald stagger-1" id="ameen-card-title">হৃদয় থেকে বলো 🤲</div>
             <div class="ameen-feature-card stagger-2">
@@ -303,8 +381,8 @@
           </div>
         </section>
 
-        <!-- Part 7: Grand Birthday Finale -->
-        <section class="story-slide" data-step="6" aria-labelledby="closing-title" hidden>
+        <!-- Part 8: Grand Birthday Finale -->
+        <section class="story-slide" data-step="7" aria-labelledby="closing-title" hidden>
           <div class="slide-inner closing-section">
             <div class="closing-banner stagger-1">
               <h3 id="closing-title">
@@ -415,6 +493,6 @@
   <!-- Background Audio Element (optional custom nasheed.mp3) -->
   <audio id="bgAudio" loop preload="auto"></audio>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>

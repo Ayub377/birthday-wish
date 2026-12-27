@@ -1005,46 +1005,204 @@ body {
   background-size: 68px 68px;
 }
 
-/* Part 5: Romantic Rose-Blush & Golden Islamic Arabesque */
+/* Part 5: Starlit Emerald Dusk & Golden Lantern Wishes */
 .story-slide[data-step="4"] .slide-inner {
+  background:
+    radial-gradient(circle at 50% 18%, rgb(242 184 75 / 0.24) 0%, transparent 55%),
+    radial-gradient(circle at 50% 95%, rgb(30 82 71 / 0.35) 0%, transparent 60%),
+    linear-gradient(180deg, #0d2722 0%, #143830 58%, #0f2c26 100%);
+  color: var(--parchment-50);
+}
+
+.story-slide[data-step="4"] .slide-inner::before {
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg width='68' height='68' viewBox='0 0 68 68' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23f7e4bc' stroke-width='0.9'%3E%3Cpath d='M34 6L41 27L62 34L41 41L34 62L27 41L6 34L27 27Z'/%3E%3Ccircle cx='34' cy='34' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 68px 68px;
+}
+
+.story-slide[data-step="4"] .slide-inner::after {
+  border-color: rgb(236 208 149 / 0.32);
+  box-shadow: inset 0 0 0 3px rgb(247 228 188 / 0.08);
+}
+
+/* Part 6: Romantic Rose-Blush & Golden Islamic Arabesque */
+.story-slide[data-step="5"] .slide-inner {
   background:
     radial-gradient(circle at 50% 6%, rgb(176 52 84 / 0.18) 0%, transparent 56%),
     radial-gradient(circle at 50% 100%, rgb(217 174 95 / 0.24) 0%, transparent 58%),
     linear-gradient(180deg, #fff4f6 0%, #fbedef 55%, #fbf2e6 100%);
 }
 
-.story-slide[data-step="4"] .slide-inner::before {
+.story-slide[data-step="5"] .slide-inner::before {
   opacity: 0.2;
   background-image: url("data:image/svg+xml,%3Csvg width='70' height='70' viewBox='0 0 70 70' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%239b2847' stroke-width='0.9'%3E%3Cpath d='M35 5C42 20 50 28 65 35C50 42 42 50 35 65C28 50 20 42 5 35C20 28 28 20 35 5Z'/%3E%3Ccircle cx='35' cy='35' r='9' stroke='%23be8c38'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 70px 70px;
 }
 
-/* Part 6: Dedicated Interactive Ameen Card — Sacred Emerald & Gold Filigree */
-.story-slide[data-step="5"] .slide-inner {
+/* Part 7: Dedicated Interactive Ameen Card — Sacred Emerald & Gold Filigree */
+.story-slide[data-step="6"] .slide-inner {
   background:
     radial-gradient(circle at 50% 10%, rgb(22 61 53 / 0.22) 0%, transparent 56%),
     radial-gradient(circle at 50% 92%, rgb(217 174 95 / 0.28) 0%, transparent 58%),
     linear-gradient(180deg, #eff7f4 0%, #faf3e4 100%);
 }
 
-.story-slide[data-step="5"] .slide-inner::before {
+.story-slide[data-step="6"] .slide-inner::before {
   opacity: 0.22;
   background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23163d35' stroke-width='0.9'%3E%3Cpolygon points='36,4 44,24 64,24 48,37 54,58 36,45 18,58 24,37 8,24 28,24' stroke='%23be8c38'/%3E%3Ccircle cx='36' cy='36' r='16'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 72px 72px;
 }
 
-/* Part 7: Grand Celebration — Golden-Rose Royal Arch & Starburst */
-.story-slide[data-step="6"] .slide-inner {
+/* Part 8: Grand Celebration — Golden-Rose Royal Arch & Starburst */
+.story-slide[data-step="7"] .slide-inner {
   background:
     radial-gradient(circle at 50% 12%, rgb(143 29 56 / 0.16) 0%, transparent 54%),
     radial-gradient(circle at 50% 90%, rgb(217 174 95 / 0.3) 0%, transparent 60%),
     linear-gradient(180deg, #fff9f1 0%, #f8eadc 100%);
 }
 
-.story-slide[data-step="6"] .slide-inner::before {
+.story-slide[data-step="7"] .slide-inner::before {
   opacity: 0.24;
   background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b5812b' stroke-width='0.95'%3E%3Cpath d='M40 4L48 28L72 20L56 40L72 60L48 52L40 76L32 52L8 60L24 40L8 20L32 28Z'/%3E%3Ccircle cx='40' cy='40' r='10' stroke='%238f1d38' stroke-width='0.85'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 80px 80px;
+}
+
+/* ==========================================================
+   Interactive 3 Glowing Lantern Wishes Card
+   ========================================================== */
+.lantern-wishes-slide .badge-pill {
+  margin-block-end: 0.85rem;
+}
+
+.lantern-prompt {
+  margin: 0 auto 1.1rem;
+  max-inline-size: 34ch;
+  color: rgb(247 235 215 / 0.9);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.lantern-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  inline-size: 100%;
+  margin-block-end: 1.15rem;
+}
+
+.lantern-wish-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.35rem 0.75rem;
+  border-radius: 1.1rem;
+  border: 1px solid rgb(236 208 149 / 0.35);
+  background: rgb(9 29 25 / 0.55);
+  color: var(--gold-200);
+  font-family: var(--font-bn);
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.lantern-wish-btn:hover,
+.lantern-wish-btn:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--gold-200);
+  box-shadow: 0 8px 22px rgb(242 184 75 / 0.25);
+  outline: 2px solid var(--gold-300);
+  outline-offset: 2px;
+}
+
+.lantern-wish-btn.is-lit {
+  border-color: var(--gold-200);
+  background: linear-gradient(180deg, rgb(242 184 75 / 0.22) 0%, rgb(15 44 38 / 0.78) 100%);
+  box-shadow: 0 0 24px rgb(242 184 75 / 0.38);
+}
+
+.lantern-wish-btn.is-selected {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.mini-lantern-svg {
+  inline-size: 2.85rem;
+  block-size: auto;
+  transform-origin: top center;
+  transition: filter 0.3s ease;
+}
+
+.lantern-wish-btn.is-lit .lantern-glass {
+  fill: #ffdf85;
+}
+
+.lantern-wish-btn.is-lit .mini-lantern-svg {
+  filter: drop-shadow(0 0 12px rgb(255 223 133 / 0.85));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lantern-wish-btn .mini-lantern-svg {
+    animation: sway 4.5s ease-in-out infinite alternate;
+  }
+  .lantern-wish-btn:nth-child(2) .mini-lantern-svg {
+    animation-delay: 0.6s;
+  }
+  .lantern-wish-btn:nth-child(3) .mini-lantern-svg {
+    animation-delay: 1.2s;
+  }
+}
+
+.lantern-btn-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.lantern-reveal-box {
+  inline-size: 100%;
+  padding: 1.15rem 1.05rem;
+  border-radius: 1.1rem;
+  border: 1px solid rgb(236 208 149 / 0.42);
+  background: rgb(9 29 25 / 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.26);
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.lantern-reveal-box.is-pop {
+  animation: lantern-msg-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes lantern-msg-pop {
+  0% { opacity: 0.3; transform: translateY(8px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.lantern-reveal-heading {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-bn-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gold-200);
+}
+
+.lantern-reveal-text {
+  margin: 0;
+  color: rgb(253 248 240 / 0.94);
+  font-size: 0.94rem;
+  line-height: 1.72;
+  text-wrap: pretty;
+}
+
+.lantern-all-done {
+  margin: 0.85rem 0 0;
+  min-block-size: 1.4rem;
+  color: var(--gold-300);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-wrap: pretty;
 }
 
 .badge-pill {

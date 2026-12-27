@@ -101,6 +101,61 @@ function initAmeenButton() {
   });
 }
 
+// Interactive 3 Glowing Lantern Wishes
+function initLanternWishes() {
+  const buttons = Array.from(document.querySelectorAll('.lantern-wish-btn'));
+  const box = document.getElementById('lanternRevealBox');
+  const heading = document.getElementById('lanternRevealHeading');
+  const text = document.getElementById('lanternRevealText');
+  const allDone = document.getElementById('lanternAllDone');
+
+  if (!buttons.length || !box || !heading || !text) return;
+
+  const wishes = [
+    {
+      title: '😊 তোমার হাসি — আমার প্রশান্তি',
+      body: 'তোমার হাসি আমার সারা দিনের ক্লান্তি দূর করে দেয়। আলহামদুলিল্লাহ—মহান আল্লাহ যেন তোমার এই পবিত্র হাসি সারাজীবন অটুট রাখেন।',
+    },
+    {
+      title: '🤍 তোমার ধৈর্য — আমার শক্তি',
+      body: 'জীবনের প্রতিটি কঠিন মুহূর্তে তোমার ধৈর্য আর ভালোবাসা আমাকে নতুন শক্তি দেয়। আল্লাহ তোমাকে দুনিয়া ও আখিরাতে উত্তম প্রতিদান দান করুন।',
+    },
+    {
+      title: '🌙 তোমার দ্বীনদারি — আমার সবচেয়ে বড় নেয়ামত',
+      body: 'তোমার ঈমান, পর্দা ও আল্লাহর প্রতি ভালোবাসা আমার জীবনের সবচেয়ে বড় আশীর্বাদ। আল্লাহ আমাদের একসঙ্গে জান্নাতুল ফেরদাউস দান করুন।',
+    },
+  ];
+
+  const opened = new Set();
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.lantern);
+      const wish = wishes[idx];
+      if (!wish) return;
+
+      opened.add(idx);
+      btn.classList.add('is-lit');
+      btn.setAttribute('aria-pressed', 'true');
+
+      buttons.forEach((b) => b.classList.toggle('is-selected', b === btn));
+
+      heading.textContent = wish.title;
+      text.textContent = wish.body;
+
+      box.classList.remove('is-pop');
+      void box.offsetWidth;
+      box.classList.add('is-pop');
+
+      spawnSparkles(14);
+
+      if (opened.size === wishes.length && allDone) {
+        allDone.textContent = '✨ আলহামদুলিল্লাহ! তিনটি লণ্ঠনই জ্বালিয়েছো — তুমি আমার জীবনের সেরা নেয়ামত ❤️';
+      }
+    });
+  });
+}
+
 // Native dialog for handcrafted 5 Promises & Keepsake Card
 function initCardDialog() {
   const dialog = document.getElementById('cardDialog');
@@ -824,6 +879,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSnowfall();
   initCover(audioController);
   initStoryStepper();
+  initLanternWishes();
   initAmeenButton();
   initCardDialog();
 });
