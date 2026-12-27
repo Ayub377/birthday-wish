@@ -1,10 +1,10 @@
-const CACHE_VERSION = 'birthday-wish-v12';
+const CACHE_VERSION = 'birthday-wish-v13';
 const FONT_CACHE = 'birthday-wish-fonts-v1';
 
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=12',
+  './styles.css?v=13',
   './script.js?v=12',
   './manifest.webmanifest',
   './icon.svg',

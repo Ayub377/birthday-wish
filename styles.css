@@ -408,16 +408,16 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   .lantern-left {
-    animation: sway 5.2s ease-in-out infinite alternate;
+    animation: sway 2.2s ease-in-out infinite alternate;
   }
   .lantern-right {
-    animation: sway 6s ease-in-out 0.7s infinite alternate-reverse;
+    animation: sway 2.5s ease-in-out 0.35s infinite alternate-reverse;
   }
 }
 
 @keyframes sway {
-  from { transform: rotate(-3.5deg); }
-  to { transform: rotate(3.5deg); }
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(6deg); }
 }
 
 .cover-card {
@@ -1154,22 +1154,22 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   .lantern-wish-btn .mini-lantern-svg {
-    animation: sway 4.5s ease-in-out infinite alternate;
+    animation: sway 1.6s ease-in-out infinite alternate;
   }
   .lantern-wish-btn:nth-child(2) .mini-lantern-svg {
-    animation-delay: 0.6s;
+    animation-delay: 0.25s;
   }
   .lantern-wish-btn:nth-child(3) .mini-lantern-svg {
-    animation-delay: 1.2s;
+    animation-delay: 0.5s;
   }
   .lantern-wish-btn:nth-child(4) .mini-lantern-svg {
-    animation-delay: 1.8s;
+    animation-delay: 0.75s;
   }
   .lantern-wish-btn:nth-child(5) .mini-lantern-svg {
-    animation-delay: 2.3s;
+    animation-delay: 1s;
   }
   .lantern-wish-btn:nth-child(6) .mini-lantern-svg {
-    animation-delay: 2.8s;
+    animation-delay: 1.25s;
   }
 }
 
