@@ -1106,6 +1106,18 @@ body {
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
+.lantern-wish-wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.48rem 0.9rem;
+}
+
+.lantern-wish-wide .mini-lantern-svg {
+  inline-size: 1.9rem;
+}
+
 .lantern-wish-btn:hover,
 .lantern-wish-btn:focus-visible {
   transform: translateY(-3px);
@@ -1152,6 +1164,9 @@ body {
   }
   .lantern-wish-btn:nth-child(4) .mini-lantern-svg {
     animation-delay: 1.8s;
+  }
+  .lantern-wish-btn:nth-child(5) .mini-lantern-svg {
+    animation-delay: 2.3s;
   }
 }
 
