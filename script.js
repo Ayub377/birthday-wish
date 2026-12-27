@@ -278,6 +278,7 @@ function createAudioController() {
   const audioEl = document.getElementById('bgAudio');
 
   let isPlaying = false;
+  let phraseStarted = false;
   let wasPlayingBeforeHide = false;
   let mode = 'auto'; // 'file' | 'synth' | 'auto'
   let audioCtx = null;
@@ -483,6 +484,13 @@ function createAudioController() {
     }, TOTAL_BEATS * BEAT * 1000);
   }
 
+  function ensurePhraseRunning() {
+    if (!audioCtx || audioCtx.state !== 'running' || !isPlaying || phraseStarted) return;
+    phraseStarted = true;
+    clearSynthSchedule();
+    schedulePhrase();
+  }
+
   function startSynth() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return false;
@@ -494,32 +502,46 @@ function createAudioController() {
       masterGain.connect(audioCtx.destination);
 
       dryGain = audioCtx.createGain();
-      dryGain.gain.value = 0.78;
+      dryGain.gain.value = 0.85;
       dryGain.connect(masterGain);
 
       const convolver = audioCtx.createConvolver();
-      convolver.buffer = createReverbImpulse(audioCtx, 2.0, 2.6);
+      convolver.buffer = createReverbImpulse(audioCtx, 1.8, 2.6);
       wetGain = audioCtx.createGain();
-      wetGain.gain.value = 0.38;
+      wetGain.gain.value = 0.35;
       wetGain.connect(convolver);
       convolver.connect(masterGain);
-    }
 
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(() => {});
+      // Start scheduling the exact moment the browser unlocks the AudioContext
+      audioCtx.onstatechange = () => {
+        if (audioCtx && audioCtx.state === 'running') {
+          ensurePhraseRunning();
+        }
+      };
     }
 
     mode = 'synth';
-    if (!isPlaying) {
-      isPlaying = true;
-      clearSynthSchedule();
-      schedulePhrase();
+    isPlaying = true;
+
+    if (audioCtx.state === 'running') {
+      ensurePhraseRunning();
+      return true;
     }
-    return audioCtx.state === 'running';
+
+    const resumePromise = audioCtx.resume();
+    if (resumePromise && typeof resumePromise.then === 'function') {
+      resumePromise
+        .then(() => {
+          ensurePhraseRunning();
+        })
+        .catch(() => {});
+    }
+    return false;
   }
 
   function stopSynth() {
     clearSynthSchedule();
+    phraseStarted = false;
     if (audioCtx && audioCtx.state === 'running') {
       audioCtx.suspend();
     }
@@ -558,18 +580,20 @@ function createAudioController() {
     }
   }
 
-  // Unlock audio synchronously on the first user interaction (mobile Safari & Chrome safe)
+  // Unlock audio synchronously on ANY user interaction (iOS Safari needs touchend/click)
   const unlock = () => {
     play();
-    if ((mode === 'synth' && audioCtx && audioCtx.state === 'running') || mode === 'file') {
+    if ((mode === 'synth' && audioCtx && audioCtx.state === 'running' && phraseStarted) || mode === 'file') {
       window.removeEventListener('pointerdown', unlock);
       window.removeEventListener('touchstart', unlock);
+      window.removeEventListener('touchend', unlock);
       window.removeEventListener('click', unlock);
       window.removeEventListener('keydown', unlock);
     }
   };
   window.addEventListener('pointerdown', unlock, { passive: true });
   window.addEventListener('touchstart', unlock, { passive: true });
+  window.addEventListener('touchend', unlock, { passive: true });
   window.addEventListener('click', unlock);
   window.addEventListener('keydown', unlock);
 
