@@ -1,11 +1,11 @@
-const CACHE_VERSION = 'birthday-wish-v6';
+const CACHE_VERSION = 'birthday-wish-v7';
 const FONT_CACHE = 'birthday-wish-fonts-v1';
 
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=6',
-  './script.js?v=6',
+  './styles.css?v=7',
+  './script.js?v=7',
   './manifest.webmanifest',
   './icon.svg',
   './A%20Romantic%20Islamic%20Birthday%20Dua%20Card.png',

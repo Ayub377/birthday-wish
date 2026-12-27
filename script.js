@@ -607,9 +607,6 @@ function createAudioController() {
     }
   });
 
-  // Try starting automatically right away (works if browser permits autoplay)
-  play();
-
   return { play, pause };
 }
 
