@@ -484,9 +484,18 @@ function createAudioController() {
     }, TOTAL_BEATS * BEAT * 1000);
   }
 
+  function hideWaitSoundPrompt() {
+    const waitSoundBtn = document.getElementById('waitSoundBtn');
+    if (waitSoundBtn) {
+      waitSoundBtn.classList.add('is-started');
+      waitSoundBtn.setAttribute('aria-hidden', 'true');
+    }
+  }
+
   function ensurePhraseRunning() {
     if (!audioCtx || audioCtx.state !== 'running' || !isPlaying || phraseStarted) return;
     phraseStarted = true;
+    hideWaitSoundPrompt();
     clearSynthSchedule();
     schedulePhrase();
   }
@@ -559,6 +568,7 @@ function createAudioController() {
         p.then(() => {
           mode = 'file';
           isPlaying = true;
+          hideWaitSoundPrompt();
         }).catch(() => {
           startSynth();
         });
@@ -606,6 +616,18 @@ function createAudioController() {
       play();
     }
   });
+
+  // Dedicated countdown page sound button
+  const waitSoundBtn = document.getElementById('waitSoundBtn');
+  if (waitSoundBtn) {
+    waitSoundBtn.addEventListener('click', () => {
+      play();
+      spawnSparkles(10);
+    });
+  }
+
+  // Try starting automatically right away (works if browser permits autoplay)
+  play();
 
   return { play, pause };
 }
